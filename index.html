@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey Beautiful 💌</title>
+<style>
+:root {
+  --pink: #ff6f9f;
+  --deep: #8e4265;
+  --lavender: #f2eaff;
+}
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  color: var(--deep);
+  background:
+    radial-gradient(circle at 15% 15%, #ffe0ec, transparent 35%),
+    radial-gradient(circle at 85% 80%, #e8ddff, transparent 35%),
+    #fff8fb;
+  overflow-x: hidden;
+}
+
+.float {
+  position: fixed;
+  font-size: 24px;
+  animation: float 4s ease-in-out infinite;
+  pointer-events: none;
+}
+.f1 { top: 9%; left: 9%; }
+.f2 { top: 16%; right: 10%; animation-delay: 1s; }
+.f3 { bottom: 12%; left: 12%; animation-delay: 2s; }
+.f4 { bottom: 16%; right: 8%; animation-delay: .5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-12px) rotate(8deg); }
+}
+
+.card {
+  width: min(100%, 550px);
+  padding: clamp(25px, 6vw, 44px);
+  text-align: center;
+  border: 1px solid white;
+  border-radius: 30px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 20px 60px #b2598226;
+  min-height: 450px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.progress {
+  height: 5px;
+  background: #f6e5ed;
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 27px;
+}
+.bar {
+  height: 100%;
+  width: 20%;
+  background: linear-gradient(90deg,#ff8ab0,#cba8ff);
+  transition: width .35s;
+}
+
+.step-label {
+  text-transform: uppercase;
+  letter-spacing: .17em;
+  font-size: 10px;
+  font-weight: 900;
+  color: #c4779b;
+}
+.emoji { font-size: 48px; margin: 10px 0 4px; }
+
+h1 {
+  font-size: clamp(30px, 7vw, 42px);
+  line-height: 1.15;
+  margin: 12px 0 15px;
+  color: #b84f7b;
+}
+p {
+  font-size: 16px;
+  line-height: 1.75;
+  margin: 0 auto 18px;
+  max-width: 430px;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  gap: 11px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 25px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+  transition: transform .18s, box-shadow .18s;
+}
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px #b84f7b22;
+}
+.primary {
+  background: linear-gradient(135deg,#ff6f9f,#ec5b91);
+  color: white;
+}
+.secondary {
+  background: #f5edf2;
+  color: #98657b;
+}
+.back {
+  background: transparent;
+  color: #b77796;
+}
+.note {
+  font-size: 12px;
+  color: #bd91a6;
+  margin-top: 18px;
+}
+#content { animation: appear .3s ease; }
+@keyframes appear {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media(max-width:420px) {
+  .card { padding: 24px 18px; min-height: 440px; }
+}
+</style>
+</head>
+
+<body>
+<div class="float f1">✦</div>
+<div class="float f2">♡</div>
+<div class="float f3">✧</div>
+<div class="float f4">♡</div>
+
+<main class="card">
+  <div class="progress">
+    <div class="bar" id="bar"></div>
+  </div>
+
+  <section id="content" aria-live="polite"></section>
+  <div class="actions" id="actions"></div>
+  <div class="note" id="note"></div>
+</main>
+
+<script>
+const pages = [
+  {
+    emoji: "💌",
+    label: "A LITTLE NOTE FOR SOMEONE SPECIAL",
+    title: "Hey beautiful ✨",
+    text: "I have a tiny message for you. No pressure, just a little something to hopefully make you smile.",
+    next: "Next →"
+  },
+  {
+    emoji: "😂",
+    label: "JUST THOUGHT I’D REMIND YOU",
+    title: "Your humour is world class",
+    text: "You have a unique way of making me laugh and turning an ordinary moment into a really great one. Honestly, your sense of humour is so perfect and I can speak to you for long without getting bored",
+    next: "Next →"
+  },
+  {
+    emoji: "🌷",
+    label: "AND ANOTHER THING…",
+    title: "You’re incredibly beautiful",
+    text: "You’re genuinely gorgeous and your smile is enough to make my day. But it’s not just how you look; there’s something about your whole vibe that stands out.",
+    next: "Next →"
+  },
+  {
+    emoji: "✨",
+    label: "THE LITTLE THINGS",
+    title: "You have lovely energy",
+    text: "Talking to you is the highlight of my day. You’re interesting, charming, and the kind of person who can make a day feel so much brighter just by being in it.",
+    next: "Next →"
+  },
+  {
+    emoji: "💗",
+    label: "HERE GOES NOTHING",
+    title: "Can I take you on a date?",
+    text: "I thought I’d be brave and ask instead of just wondering. I’d love to spend some time with you, and continue where we left off yesterday 😅."
+  }
+];
+
+let step = 0;
+
+const content = document.getElementById("content");
+const actions = document.getElementById("actions");
+const bar = document.getElementById("bar");
+const note = document.getElementById("note");
+
+function render() {
+  const page = pages[step];
+
+  bar.style.width = ((step + 1) / pages.length * 100) + "%";
+
+  content.innerHTML = `
+    <div class="emoji">${page.emoji}</div>
+    <div class="step-label">${page.label}</div>
+    <h1>${page.title}</h1>
+    <p>${page.text}</p>
+  `;
+
+  actions.innerHTML = "";
+
+  if (step > 0) {
+    const back = document.createElement("button");
+    back.className = "back";
+    back.textContent = "← Back";
+    back.onclick = () => {
+      step--;
+      render();
+    };
+    actions.appendChild(back);
+  }
+
+  if (step < pages.length - 1) {
+    const next = document.createElement("button");
+    next.className = "primary";
+    next.textContent = page.next;
+    next.onclick = () => {
+      step++;
+      render();
+    };
+    actions.appendChild(next);
+  } else {
+    const yes = document.createElement("button");
+    yes.className = "primary";
+    yes.textContent = "Yes! 💖";
+    yes.onclick = () => answer(true);
+    actions.appendChild(yes);
+
+    const no = document.createElement("button");
+    no.className = "secondary";
+    no.textContent = "No, thank you 🌼";
+    no.onclick = () => answer(false);
+    actions.appendChild(no);
+  }
+
+  note.textContent =
+    `Page ${step + 1} of ${pages.length} · Made with courage ♡`;
+}
+
+function answer(accepted) {
+  bar.style.width = "100%";
+
+  if (accepted) {
+    content.innerHTML = `
+      <div class="emoji">🥹💞</div>
+      <div class="step-label">BEST PLOT TWIST EVER</div>
+      <h1>YAY!! 💖</h1>
+      <p>You just made me smile so much! I love being in charge, but because of the current situation, you can let me know when you are available. ✨♥️</p>
+    `;
+
+    celebrate();
+  } else {
+    content.innerHTML = `
+      <div class="emoji">🌷</div>
+      <div class="step-label">Oops! Selected this one by mistake 😅</div>
+      <h1>Of course babe</h1>
+      <p>My answer will always be YES 😉.</p>
+    `;
+  }
+
+  actions.innerHTML = "";
+
+  const restart = document.createElement("button");
+  restart.className = "secondary";
+  restart.textContent = "Read it again ↻";
+  restart.onclick = () => {
+    step = 0;
+    render();
+  };
+  actions.appendChild(restart);
+
+  note.textContent = "Whatever your answer, thank you for reading ♡";
+}
+
+function celebrate() {
+  for (let i = 0; i < 14; i++) {
+    const heart = document.createElement("span");
+    heart.textContent = ["💗", "💕", "✨", "💖"][i % 4];
+
+    heart.style.cssText = `
+      position: fixed;
+      left: ${5 + Math.random() * 90}%;
+      top: ${5 + Math.random() * 90}%;
+      font-size: ${17 + Math.random() * 20}px;
+      pointer-events: none;
+      z-index: 3;
+      animation: float 2s ease-in-out;
+    `;
+
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 2200);
+  }
+}
+
+render();
+</script>
+</body>
+</html>
